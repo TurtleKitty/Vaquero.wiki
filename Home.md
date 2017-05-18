@@ -6,7 +6,7 @@
 
 ## Global Operators
 
-[[def|def]] [[quote|quote]] [[if|if]] [[seq|seq]] [[proc|procedure]] [[let|let]] [[wall|wall]] [[gate|gate]] [[capture|capture]] [[guard|guard]] [[fail|fail]] [[ensure|ensure]] [[op|operator]] [[use|modules]] [[import|modules]] [[export|modules]] [[thunk|thunk]] [[and|and]] [[or|or]] [[cond|cond]] [[qq|qq]] [[qw|qw]] [[with-gensyms|with-gensyms]] [[compile-eval|compile-eval]] [[everywhere|everywhere]] [[when|when]] [[case|case]] [[while|while]] [[for|for]] [[each|each]] [[promise|promise]] [[assert|assert]] [[gen|generic]] [[spec|generic]] [[env|env]] [[opt|opt]] [[rest|rest]] [[return|return]] [[matrix|matrix]] [[_|_]] [[:|:]] [[reader literals|reader]] 
+[[def|def]] [[quote|quote]] [[if|if]] [[seq|seq]] [[proc|procedure]] [[let|let]] [[wall|wall]] [[gate|gate]] [[capture|capture]] [[guard|guard]] [[fail|fail]] [[ensure|ensure]] [[op|operator]] [[use|modules]] [[import|modules]] [[export|modules]] [[thunk|thunk]] [[and|and]] [[or|or]] [[cond|cond]] [[qq|qq]] [[qw|qw]] [[with-gensyms|with-gensyms]] [[compile-eval|compile-eval]] [[everywhere|everywhere]] [[when|when]] [[case|case]] [[loop|loop]] [[while|while]] [[for|for]] [[each|each]] [[promise|promise]] [[assert|assert]] [[gen|generic]] [[spec|generic]] [[env|env]] [[opt|opt]] [[rest|rest]] [[return|return]] [[matrix|matrix]] [[_|_]] [[:|:]] [[reader literals|reader]] 
 
 ## Global Objects and Procedures
 
