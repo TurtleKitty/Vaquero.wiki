@@ -128,7 +128,7 @@ alist.to-table -> #(table x 1 y 2)
 (nums.filter (proc (x) (> x 5))) -> (8 6 7 9)
 (nums.sort <) -> (0 3 5 6 7 8 9)
 (nums.sort >) -> (9 8 7 6 5 3 0)
-(xs.each (proc (x) (sys.say x))
+(xs.each (proc (x) (say x))
 8
 6
 7

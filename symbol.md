@@ -9,9 +9,14 @@ Due to the dot operator, periods (**.**) can not be used in symbols.
 ```scheme
 (def foo 7)
 
-(sys.print foo) -> 7
-(sys.print (quote foo)) -> foo
-(sys.print 'foo) -> foo
+(print foo)
+   -> 7
+
+(print (quote foo))
+   -> foo
+
+(print 'foo)
+   -> foo
 ````
 
 ## predicate

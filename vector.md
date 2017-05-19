@@ -71,7 +71,7 @@ v.2 -> 3
 (nums.filter (proc (x) (> x 5))) -> (vector: 8 6 7 9)
 (nums.sort <) -> (vector: 0 3 5 6 7 8 9)
 (nums.sort >) -> (vector: 9 8 7 6 5 3 0)
-(nums.each (proc (x) (sys.say x)))
+(nums.each (proc (x) (say x)))
 8
 6
 7
