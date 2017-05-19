@@ -1,15 +1,20 @@
 # table
 
 A **table** is an unordered set of key-value pairs.
-Table keys can be integers, symbols, or texts.
+Record keys can be integers, runes, symbols, or texts.
 The constructor procedure requires keys to be quoted.
 The **:** macro quotes keys automatically, but evaluates values.
 The #(table ...) literal auto-quotes everything.
 
 ```scheme
-(table 'foo 1 (if false 'baz 'bar) (+ 1 2)) -> #(table foo 1 bar 3)
-(: foo 1 bar (+ 1 2)) -> #(table foo 1 bar 3)
-#(table foo 1 bar (+ 1 2)) -> #(table foo 1 bar (+ 1 2))
+(table 'foo 1 (if false 'baz 'bar) (+ 1 2))
+   -> #(table foo 1 bar 3)
+
+(: foo 1 bar (+ 1 2))
+   -> #(table foo 1 bar 3)
+
+#(table foo 1 bar (+ 1 2))
+   -> #(table foo 1 bar (+ 1 2))
 ```
 
 ## predicate
@@ -18,13 +23,13 @@ The #(table ...) literal auto-quotes everything.
 
 ## messages
 
-**x.type** -> record
+**x.type** -> table
 
-**x.size** -> number of pairs in the record
+**x.size** -> number of pairs in the table
 
-**x.clone** -> copy the record
+**x.clone** -> copy the table
 
-**x.to-bool** -> false if the record is empty, true otherwise
+**x.to-bool** -> false if the table is empty, true otherwise
 
 **(x.get key)** -> returns the value pointed to by key.  This can be shortened to x.key.
 
@@ -34,25 +39,25 @@ The #(table ...) literal auto-quotes everything.
 rec.x -> 1
 ```
 
-**(x.put key val)** -> return a new record with key set to val
+**(x.put key val)** -> return a new table with key set to val
 
-**(x.set! key val)** -> mutate the record in place, setting key to val
+**(x.set! key val)** -> mutate the table in place, setting key to val
 
-**(x.rm key)** -> return a record with key and its value removed
+**(x.rm key)** -> return a table with key and its value removed
 
-**(x.del! key)** -> mutate the record in place, removing key and its value
+**(x.del! key)** -> mutate the table in place, removing key and its value
 
 **(x.has? key)** -> true if x contains a pair with key, false otherwise
 
-**(x.apply args)** -> allows records to be used in the head of a code list
+**(x.apply args)** -> allows tables to be used in the head of a code list
 
 ```scheme
 (def rec (: x 1 y 2))
 (rec 'size) -> 2
 ```
 
-**x.keys** -> return a list of the record's keys
-**x.values** -> return a list of the record's values
+**x.keys** -> return a list of the table's keys
+**x.values** -> return a list of the table's values
 **x.pairs**, **x.to-list** -> return a list of key-value pairs
 **x.to-plist** -> return a list of keywords and values
 
@@ -65,19 +70,19 @@ rec.to-list -> ((pair: foo 2) (pair: bar 3))
 rec.to-plist -> (foo: 2 bar: 3)
 ```
 
-**(x.merge y)** -> return a new record composed of the pairs of x and y.  On name conflicts, y overrides x.
+**(x.merge y)** -> return a new table composed of the pairs of x and y.  On name conflicts, y overrides x.
 
 ```scheme
 (def x (: foo 1 bar 2))
 (def y (: bar 3 baz 4))
-(x.merge y) -> (record: bar 3 foo 1 baz 4)
+(x.merge y) -> #(table bar 3 foo 1 baz 4)
 ```
 
-**(x.fold init proc)** -> apply the procedure proc to successive pairs of the record, returning a single value
+**(x.fold init proc)** -> apply the procedure proc to successive pairs of the table, returning a single value
 
-**(x.map proc)** -> execute proc for each pair of the record and return a new record with the returned pairs
+**(x.map proc)** -> execute proc for each pair of the table and return a new table with the returned pairs
 
-**(x.filter predicate)** -> return a record of pairs for whom the predicate returned true
+**(x.filter predicate)** -> return a table of pairs for whom the predicate returned true
 
 ```scheme
 (def yor (: a 1 b 2 c 3 d 4 e 5))
@@ -95,9 +100,9 @@ rec.to-plist -> (foo: 2 bar: 3)
 (proc square-pair (p)
     (pair p.key (* p.val p.val)))
 
-(yor.map square-pair) -> (record: a 1 b 4 c 9 d 16 e 25)
+(yor.map square-pair) -> #(table a 1 b 4 c 9 d 16 e 25)
 
 (yor.filter
     (proc (p)
-        (!= p.val 4))) -> (record: a 1 b 2 c 3 e 5)
+        (!= p.val 4))) -> #(table a 1 b 2 c 3 e 5)
 ```
