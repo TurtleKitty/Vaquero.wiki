@@ -24,13 +24,27 @@ All other names are private to the module.
 
 #!/usr/local/bin/vaquero run
 
+(proc handler (e k)
+   (log (cat "Whoops! " e.message)))
+
 (use my-mod "module.vaq")
+
+(say (my-mod.strike 3))
+(say (my-mod.whomp 5))
+(say (my-mod.wallop 23))
+
+(guard
+   handler
+   (say (my-mod.annihilate 23)))
 
 (import my-mod strike whomp)
 
 (say (strike 3))
 (say (whomp 5))
-(say (my-mod.wallop 23))
+
+(guard
+   handler
+   (say (wallop 23)))
 
 ```
 
@@ -47,6 +61,9 @@ All other names are private to the module.
 
 (proc wallop (x)
    (list 'WALLOP x))
+
+(proc annihilate (x)
+   'ANNIHILATED)
 ```
 
 ```
@@ -56,4 +73,8 @@ home> ./toplevel.vaq
 Strike 3!
 Whomp all over that 5!
 (WALLOP 23)
+"Whoops! This object does not understand how to answer that message."
+Strike 3!
+Whomp all over that 5!
+"Whoops! Name not defined."
 ```
