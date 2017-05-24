@@ -1,6 +1,6 @@
 ## rest
 
-This operator points to all arguments sent to a function after the formals.
+This dynamic variable holds a list of all arguments sent to a procedure after the formals.
 
 ```scheme
 (fun foo (x y z)

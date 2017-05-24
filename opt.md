@@ -1,6 +1,6 @@
 ## opt
 
-This operator accesses the optional arguments sent to a function.
+This dynamic variable accesses the optional arguments sent to a function.
 
 ```scheme
 (fun foo ()
