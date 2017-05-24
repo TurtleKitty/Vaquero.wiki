@@ -1,4 +1,4 @@
-# every?
+## every?
 
 Test whether every member of a list satisfieds the passed predicate.
 

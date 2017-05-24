@@ -1,4 +1,4 @@
-# alias
+## alias
 
 Alias an operator.
 

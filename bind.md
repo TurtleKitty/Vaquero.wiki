@@ -1,4 +1,4 @@
-# bind
+## bind
 
 Bind multiple names with an expression that returns a list.
 
