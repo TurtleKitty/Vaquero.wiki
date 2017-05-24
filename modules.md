@@ -20,6 +20,24 @@ All other names are private to the module.
 
 
 ```scheme
+; module.vaq
+
+(export strike whomp wallop)
+
+(proc strike (x)
+   (cat "Strike " x "!"))
+
+(proc whomp (x)
+   (cat "Whomp all over that " x "!"))
+
+(proc wallop (x)
+   (list 'WALLOP x))
+
+(proc annihilate (x)
+   'ANNIHILATED)
+```
+
+```scheme
 ; toplevel.vaq
 
 #!/usr/local/bin/vaquero run
@@ -46,24 +64,6 @@ All other names are private to the module.
    handler
    (say (wallop 23)))
 
-```
-
-```scheme
-; module.vaq
-
-(export strike whomp wallop)
-
-(proc strike (x)
-   (cat "Strike " x "!"))
-
-(proc whomp (x)
-   (cat "Whomp all over that " x "!"))
-
-(proc wallop (x)
-   (list 'WALLOP x))
-
-(proc annihilate (x)
-   'ANNIHILATED)
 ```
 
 ```
