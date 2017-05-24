@@ -80,7 +80,7 @@ This object exists to interact with the local file system.
     -> null
 
 sys.fs.pwd
-    -> "/home/turtlekitty/dev/sexy"
+    -> "/home/turtlekitty/dev/vaquero"
 
 (def t sys.fs.tmp-dir)
     -> "/tmp/tempcbec.4412"
