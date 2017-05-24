@@ -34,25 +34,5 @@ sr.type
 (free.get 'x)
    -> 2
 
-
-         (and (= sr.x 1) (= sr.y 2))
-         (guard
-            handler
-            (hr.set! 0 2)
-            false)
-         (guard
-            handler
-            (xr.get 'x)
-            false)
-         (seq
-            (r.set! 'x 2)
-            true)
-         (= sr.x 2)
-         (= (hr.get 'x) 2)
-         (guard
-            handler
-            (sr.unseal 'wrong)
-            false)
-         (send (xr.unseal 'foonballardy) 'x))))
 ```
 
