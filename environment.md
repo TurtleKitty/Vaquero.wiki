@@ -3,20 +3,19 @@
 Environments map names to values.  
 Whenever you bind a name (def name value), you are changing the environment.  
 Functions and operators close over the variables in their lexical parent environments.
+Environments are append-only.
 
 The current environment can be accessed with the operator **env**.
 
 ## messages
 
-**(x.get name)**, **(x.has? name)**, **(x.del! name)**, **x.to-bool**, **x.pairs** -> see [[record|record]].
+**(x.get name)**, **(x.has? name)**, **x.to-bool**, **x.pairs** -> see [[record|record]].
 
 **x.type** -> env
 
 **x.parent** -> returns the environment's parent.
 
 **(x.def! name value)** -> bind a new name to a value in the environment
-
-**(x.set! name value)** -> assign a new value to an existing name in the environment
 
 **(x.lookup name)** -> looks up a name in the current environment.  If not found, lookup searches all mama environments recursively.
 
