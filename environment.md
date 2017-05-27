@@ -25,3 +25,4 @@ The current environment can be accessed with the operator **env**.
 
 **(x.expand S-expression)** -> macroexpands the given expression in the environment x
 
+**(x.load stream)** -> reads a sequence of objects from a stream and evaluates the sequence in the environment x
