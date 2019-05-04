@@ -7,28 +7,17 @@
 **(null? x)**
 
 ````scheme
-(null? null) ; true
-(null? ...anything else..) ; false
+(null? null)  ; true
+(null? 0)     ; false
+(null? "")    ; false
+(null? false) ; false
 ````
 
 ## messages
 
-**null.type**
-
 ````scheme
-(null)
+null.type    ; (null)
+null.to-bool ; false
+null.to-text ; ""
 ````
 
-**null.to-bool**
-
-````scheme
-false
-````
-
-**null.to-text**
-
-````scheme
-""
-````
-
-**null** responds to non-universal messages with an error by default.
