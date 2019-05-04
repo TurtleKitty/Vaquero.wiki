@@ -7,16 +7,16 @@
 **(null? x)**
 
 ````scheme
-(null? null) -> true
-(null? ...anything else..) -> false
+(null? null) ; true
+(null? ...anything else..) ; false
 ````
 
 ## messages
 
-**x.to-bool** -> false
+**null.type** ; (null)
 
-**x.to-text** -> "null"
+**x.to-bool** ; false
 
-**x.apply** -> (throws an error)
+**x.to-text** ; ""
 
-**null** responds to every other message with itself - **null**.
+**null** responds to non-universal messages with an error by default.
