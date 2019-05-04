@@ -13,10 +13,22 @@
 
 ## messages
 
-**null.type** ; (null)
+**null.type**
 
-**x.to-bool** ; false
+````scheme
+(null)
+````
 
-**x.to-text** ; ""
+**null.to-bool**
+
+````scheme
+false
+````
+
+**null.to-text**
+
+````scheme
+""
+````
 
 **null** responds to non-universal messages with an error by default.
