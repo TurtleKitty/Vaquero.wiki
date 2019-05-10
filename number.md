@@ -13,6 +13,7 @@ A **number** may be an **int** or a **real**
 (num? 1)    ; true
 (num? 1/2)  ; true
 (num? 2.3)  ; true
+(num? "23") ; false
     
 (int? 1)    ; true
 (int? 2/1)  ; true
