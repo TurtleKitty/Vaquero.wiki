@@ -2,24 +2,23 @@
 
 A **text** object is a string of human-readable characters encoded in UTF-8.  
 
-Text literals can be created with quotes.  Standard escapes apply:
+Text literals can be created with quotes.  Standard C-style escapes apply:
 
 ```scheme
-    \t -> <tab>
-    \n -> <linefeed>
-    \r -> <return>
-    \\ -> \
+"\t" ; <tab>
+"\n" ; <linefeed>
+"\r" ; <return>
+"\\" ; \
 ```
 
 "\\\\Hello,\tworld!\r\n" creates a text with one backslash, one tab, one carriage return, and one newline.
 
 Texts can also be created with the #(text ...) reader.  
-This can be particularly useful for creating things with lots of **\**, like regular expressions.
+This can be particularly useful for creating things with lots of **\\**, like regular expressions.
 Parentheses are allowed as long as they are properly nested.
 
 ```scheme
-#(text ((\w+)\s*:\s*((\w+)&(\d+))))
-    -> "((\\w+)\\s*:\\s*((\\w+)&(\\d+)))"
+#(text ((\w+)\s*:\s*((\w+)&(\d+)))) ; "((\\w+)\\s*:\\s*((\\w+)&(\\d+)))"
 ```
 
 A third way to construct texts is with the #(template ...) reader.
@@ -27,8 +26,7 @@ This allows parentheses as well, and also allows the insertion of arbitrary Vaqu
 
 ```scheme
 (let (x 2 y 3)
-    #(template x: {{ x }} y: {{ y }} (z: {{ (+ x y) }})
-        -> "x: 2 y: 3 (z: 5)"
+    #(template x: {{ x }} y: {{ y }} (z: {{ (+ x y) }}))) ; "x: 2 y: 3 (z: 5)"
 ```
 
 ## predicate
@@ -36,137 +34,135 @@ This allows parentheses as well, and also allows the insertion of arbitrary Vaqu
 **(text? x)**
 
 ```scheme
-(text? "foo") -> true
-(text? "x") -> true
-(text? "") -> true
-(text? 'foo) -> false
-(text? 11) -> false
+(text? "foo")  ; true
+(text? 'foo)   ; false
+(text? "x")    ; true
+(text? "")     ; true
+(text? "11")   ; true
+(text? 11)     ; false
 ```
 
 ## messages
 
-**x.n**, **(x n)** -> if n is a number, return the (n-1)th character of the text.
-
 ```scheme
-(def xs "foo")
-x.0 -> "f"
-x.2 -> "o"
-```
+(def empty "")
+(def txt "foo")
 
-**x.type** -> text
+txt.0    ; "f"
+txt.1    ; "o"
+txt.2    ; "o"
 
-**x.clone** -> return a fresh copy of the text
+txt.type    ; (text)
+txt.clone   ; "foo"
+txt.size    ; 3
+empty.size  ; 0
 
-**x.size** -> return the number of runes in the text
+txt.to-bool    ; true
+empty.to-bool  ; false
 
-**x.to-bool** -> false if the text is empty (""), true otherwise
+txt.to-symbol  ; foo
+txt.to-keyword ; foo:
 
-**x.to-symbol** -> interned version: "foo" -> foo
+(def número "2357")
 
-**x.to-keyword** -> "foo" -> foo:
+número.to-number  ; 2357
+txt.to-number     ; false
 
-**x.to-number** -> returns a number, if possible, or false, if the text is NaN.
+txt.to-stream     ; returns a source stream based on the text
 
-```scheme
-(send "5" 'to-number) -> 5
-(send "foo" 'to-number) -> false
-```
+; predicates
 
-**x.to-stream** -> transforms the text to a stream and returns it.  Useful for parsing.
+(def abc "abcdef")
+(def ABC "ABCDEF")
+(def leet "A b C d E f")
+(def space "   \t\n")
 
-**x.alphabetic?** -> returns true if every character is alphabetic, false otherwise.
+abc.alphabetic?      ; true
+abc.numeric?         ; false
+abc.whitespace?      ; false
 
-**x.numeric?** -> returns true if every character is numeric, false otherwise.
+número.alphabetic?   ; false
+número.numeric?      ; true
+número.whitespace?   ; false
 
-**x.whitespace?** -> returns true if every character is whitespace, false otherwise.
+leet.alphabetic?     ; false
+leet.numeric?        ; false
+leet.whitespace?     ; false
 
-**x.uc?** -> returns true if every character is upper-case, false otherwise.
+space.alphabetic?    ; false
+space.numeric?       ; false
+space.whitespace?    ; true
 
-**x.lc?** -> returns true if every character is lower-case, false otherwise.
+abc.lc?  ; true
+abc.uc?  ; false
+ABC.lc?  ; false
+ABC.uc?  ; true
+leet.lc? ; false
+leet.uc? ; false
 
-**(x.split "regex")** -> returns a list of texts split on the given text
+; mutation
 
-```scheme
-(def fbb "foo.bar.baz")
-"foo.bar.baz"
-(fbb.split "\\.")
-   -> ("foo" "bar" "baz")
-```
+(def t "bar")
 
-**(x.set! index value)** -> mutates the text, sets index <index> to the new value.
+(t.set! 0 "c") ; "car"
+(t.set! 2 "t") ; "cat"
+t              ; cat
 
-```scheme
-(def t "1")
-(t.set! 0 "2")
-t -> "2"
-```
+; conversion
 
-**(x.take n)**, **(x.drop n)** -> returns a new string with <n> runes taken or dropped
+(def V "vaquero")
 
-```scheme
-(def foo "vaquero")
-(foo.take 2) -> "va"
-(foo.drop 2) -> "quero"
-```
+(V.take 2)  ; "va"
+(V.drop 2)  ; "quero"
 
-**x.trim**, **x.ltrim**, **x.rtrim** -> Remove spaces from the left, right, or both sides of a text object.
+; trim or add whitespace et al
 
-```scheme
 (def fb "  foonballardy!!!  \n")
-fb.ltrim -> "foonballardy!!!  \n"
-fb.rtrim -> "  foonballardy!!!"
-fb.trim -> "foonballardy!!!"
-```
 
-**(x.lpad char n)**, **(x.rpad char n)** -> Return a text padded to the left or right with <rune> until it is of size <n>.
+fb.ltrim    ; "foonballardy!!!  \n"
+fb.rtrim    ; "  foonballardy!!!"
+fb.trim     ; "foonballardy!!!"
 
-```scheme
 (def foo "NaN")
-(foo.lpad " " 7) -> "    NaN"
-(foo.rpad "0" 7) -> "NaN0000"
-```
 
-**x.chomp** -> Return a text with one linefeed removed from the end, if it exists.
+(foo.lpad " " 7)  ; "    NaN"  ; leftpad is built-in!
+(foo.rpad "0" 7)  ; "NaN0000"
 
-**(x.index "subtext")** -> Return the index where the subtext begins, or false if it does not exist.
+; chomp returns a text with one linefeed removed from the end, if it exists.
 
-```scheme
-(def s "foobarbaz")
-(x.index "bar") -> 3
-```
+(send "Yay!\n" 'chomp)  ; "Yay!"
 
-**(x.match "regex")** -> tests whether the text matchs the regular expression.  Sending the "i" flag will make it case-insensitive.
+(def s "subtext")
 
-```scheme
+(s.index "sub")   ; 0
+(s.index "tex")   ; 3
+
+; regexen
+
 (def s "This is one sexy language.")
-(s.match "sexy") -> true
-(s.match "SEXY") -> false
-(s.match "SEXY" flags: "i") -> true
-```
 
-**(x.split "regex")** -> splits a text into a list of subtexts based on the given regex.
+(s.match "sexy")              ; true
+(s.match "SEXY")              ; false
+(s.match "SEXY" flags: "i")   ; true - the "i" flag make the match case-insensitive
 
-```scheme
-(def s "foo_2_bar_153_baz")
-(s.split (text: _\d+_)) -> ("foo" "bar" "baz")
-```
+(def fbb "foo.bar.baz")
 
-**(x.capture "regex")** -> return a nested list captured subtexts.
+(fbb.split "\\.") ; ("foo" "bar" "baz")
 
-```scheme
-(def s "foo: 1, bar :99,baz:153")
-(s.capture (text: (\w+).*(\d+)))
-    -> (("foo" "3"))
-(s.capture (text: ((\w+)\s*:\s*(\d+))+))
-    -> (("foo: 1" "foo" "1") ("bar :99" "bar" "99") ("baz:153" "baz" "153"))
-```
+(def _num_ "foo_2_bar_153_baz")
 
-**(x.replace "regex" "replacement")** -> Return a new text with <regex> replaced.  Use the "g" flag to substitute globally.
+(_num_.split #(text _\d+_))   ; ("foo" "bar" "baz")
 
-```scheme
+(def rec "foo: 1, bar :99,baz:153")
+
+(rec.capture #(text (\w+).*(\d+)))
+   ; (("foo" "3"))
+
+(rec.capture #(text ((\w+)\s*:\s*(\d+))+))
+   ; (("foo: 1" "foo" "1") ("bar :99" "bar" "99") ("baz:153" "baz" "153"))
+
 (def s "foo 1 foo 2 foo 3")
-(s.replace "foo" "bar")
-    -> "bar 1 foo 2 foo 3"
-(s.replace "foo" "bar" flags: "g")
-    -> "bar 1 bar 2 bar 3"
+
+(s.replace "foo" "bar")             ; "bar 1 foo 2 foo 3"
+(s.replace "foo" "bar" flags: "g")  ; "bar 1 bar 2 bar 3" ; the "g" flag substitutes globally
 ```
