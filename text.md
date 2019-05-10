@@ -115,6 +115,9 @@ t              ; cat
 (V.take 2)  ; "va"
 (V.drop 2)  ; "quero"
 
+leet.uc     ; "A B C D E F"
+leet.lc     ; "a b c d e f"
+
 ; trim or add whitespace et al
 
 (def fb "  foonballardy!!!  \n")
