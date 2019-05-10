@@ -23,7 +23,7 @@ Pairs and lists are fundamental to all Lisp dialects; the code itself is compose
 
 **(pair? x)** -> returns true if x is a pair or a list with size > 0.
 
-**(list? x(** -> returns true if x is a proper list (a series of pairs ending in **()**) or the empty list **()**.
+**(list? x)** -> returns true if x is a proper list (a series of pairs ending in **()**) or the empty list **()**.
 
 ```scheme
 (def p (pair 2 3))
