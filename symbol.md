@@ -20,7 +20,9 @@ foo         ; 7
 
 ```scheme
 (def foo 7)
-(symbol? foo)           ; false - the unquoted symbol foo is evaluated, returning 7
+
+(symbol? foo)           ; false - the unquoted symbol foo is evaluated,
+                        ;         returning 7, which is not a symbol
 (symbol? (quote foo))   ; true
 (symbol? 'foo)          ; true
 (symbol? 'x)            ; true
