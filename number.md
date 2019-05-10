@@ -1,7 +1,7 @@
 # number
 
-A **number** may be an **int**, a fraction, or a float.  
-**int** values share some methods with other numbers, but also have their own.
+A **number** may be an **int** or a **real**
+**int** values answer all the messages of **real** values plus a few of their own.
 
 ## predicates
 
@@ -10,51 +10,79 @@ A **number** may be an **int**, a fraction, or a float.
 **(int? x)** -> returns true if x is an integer
 
 ```scheme
-(num? 1) -> true
-(num? 1/2) -> true
-(num? 2.3) -> true
+(num? 1)    ; true
+(num? 1/2)  ; true
+(num? 2.3)  ; true
     
-(int? 1) -> true
-(int? 2/1) -> true
-(int? 2.0) -> true
-(int? 1/2) -> false
-(int? 2.3) -> false
+(int? 1)    ; true
+(int? 2/1)  ; true
+(int? 2.0)  ; true
+(int? 1/2)  ; false
+(int? 2.3)  ; false
 ```
 
 ## messages
 
-**x.type** -> number
+```scheme
+(def x 1)
+(def y 2.3)
+(def z 0)
+(def w -1)
 
-**x.zero?** -> returns true if x is 0, false otherwise.
+x.type   ; (int number)
+y.type   ; (real number)
+z.type   ; (int number)
 
-**x.pos?** -> returns true if x is > 0, false otherwise.
+x.zero?  ; false
+y.zero?  ; false
+z.zero?  ; true
 
-**x.neg?** -> returns true if x is < 0, false otherwise.
+x.pos?   ; true
+x.neg?   ; false
+w.pos?   ; false
+w.neg?   ; true
+z.pos?   ; false
+z.neg?   ; false
 
-**x.abs** -> returns the absolute value of x.
+; <number>.abs returns the absolute value
 
-**x.to-bool** -> returns false if x is 0, true otherwise.
+x.abs    ; 1
+w.abs    ; 1
 
-**x.to-text** -> returns a textual version of the number.
+; <number>.to-bool returns false if x is 0, true otherwise.
 
-**x.floor** -> closest int less than x
+x.to-bool   ; true
+w.to-bool   ; true
+z.to-bool   ; false
 
-**x.ceil** -> closest int greater than x
+(def pi math.pi)
+(def e math.e)
+(def anti-e (* e -1))
 
-**x.round** -> round x to the nearest int
+x.to-text   ; "1"
+pi.to-text  ; "3.14159265358979"
+e.to-text   ; "2.71828182845905"
 
-**x.truncate** -> closest int closer to 0 than x
+pi.floor    ; 3
+pi.ceil     ; 4
+pi.round    ; 3
 
-## int messages
+e.floor     ; 2
+e.ceil      ; 3
+e.round     ; 3
+e.truncate  ; 2
 
-**x.type** -> int
+anti-e.floor     ; -3
+anti-e.ceil      ; -2
+anti-e.round     ; -3
+anti-e.truncate  ; -2
 
-**x.inc** -> x + 1
+; int-only messages
 
-**x.dec** -> x - 1
+x.inc    ; 2
+x.dec    ; 0
+x.even?  ; false
+x.odd?   ; true
 
-**x.even?** -> true if x is even, false if odd
-
-**x.odd?** -> true if x is odd, false if even
-
+```
 
