@@ -5,7 +5,7 @@
 [[null|null]]   
 [[bool|bool]]   
 [[int|number]]   
-[[number|number]]   
+[[real|number]]   
 [[symbol|symbol]]   
 [[text|text]]   
 [[box|box]]   
@@ -72,7 +72,7 @@
 [[when|when]]   
 [[while|while]]   
 [[with-gensyms|with-gensyms]]   
-[[_|_]]   
+[[\_|\_]]   
 [[:|:]]   
 
 [[reader literals|reader]]   
