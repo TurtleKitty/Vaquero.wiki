@@ -8,7 +8,7 @@
 [[real|number]]   
 [[symbol|symbol]]   
 [[text|text]]   
-[[box|box]]   
+[[cell|cell]]   
 [[pair|pair]]   
 [[vector|vector]]   
 [[table|table]]   
