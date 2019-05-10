@@ -9,14 +9,9 @@ Due to the dot operator, periods (**.**) can not be used in symbols.
 ```scheme
 (def foo 7)
 
-(print foo)
-   -> 7
-
-(print (quote foo))
-   -> foo
-
-(print 'foo)
-   -> foo
+foo         ; 7
+(quote foo) ; foo
+'foo        ; foo
 ````
 
 ## predicate
@@ -25,20 +20,23 @@ Due to the dot operator, periods (**.**) can not be used in symbols.
 
 ```scheme
 (def foo 7)
-(symbol? foo) -> false (the unquoted symbol foo is evaluated, returning 7)
-(symbol? (quote foo)) -> true
-(symbol? 'foo) -> true
-(symbol? "foo") -> false
-(symbol? 'x) -> true
-(symbol? 1) -> false
+(symbol? foo)           ; false - the unquoted symbol foo is evaluated, returning 7
+(symbol? (quote foo))   ; true
+(symbol? 'foo)          ; true
+(symbol? 'x)            ; true
+(symbol? 1)             ; false
+(symbol? "foo")         ; false
+(symbol? null)          ; false
+(symbol? true)          ; false
 ```
 
 ## messages
 
-**x.type** -> symbol
+```scheme
+(def foo 'bar)
 
-**x.view** -> x
-
-**x.to-bool** -> true
-
-**x.to-text** -> text version of x: foo -> "foo"
+foo         ; bar
+foo.type    ; (symbol)
+foo.to-bool ; true
+foo.to-text ; "bar"
+```
