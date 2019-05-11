@@ -1,3 +1,4 @@
+
 # TCP socket
 
 A **tcp-socket** is a special port that can speak to the network.
@@ -7,34 +8,25 @@ Sockets come from two places: sys.tcp.connect or the accept method of a tcp-list
 
 ## listener messages
 
-**x.type** -> 'tcp-listener
+```scheme
+(def server (sys.tcp.listen "127.0.0.1" 64764))
 
-**x.to-bool** -> true
-
-**x.port** -> returns the port number of the listener
-
-**x.ready?** -> true if there is a connection ready to be accepted
-
-**x.accept** -> accepts a connection and returns a socket
-
-**x.close** -> shut down the TCP listener
-
+server.type    ; (tcp listener)
+server.port    ; 64764
+server.accept  ; returns (tcp socket source sink stream)
+server.close   ; this kills the server
+```
 
 ## socket messages
 
-**x.read**, **x.read-rune**, **x.peek-rune**, **x.read-line**, **x.ready?**, **x.skip-n**, **x.skip-while**, **x.skip-until**, **x.read-n**, **x.read-while**, **x.read-until**  -> see [[stream|stream]]
+```scheme
+(def client (sys.tcp.connect "127.0.0.1" 64764))
 
-**x.type** -> 'socket
-
-**x.to-bool** -> true
-
-**x.local-addr** -> local IP address of the socket
-
-**x.local-port** -> local port number of the socket
-
-**x.remote-addr** -> remote IP address of the socket
-
-**x.remote-port** -> remote port number of the socket
-
-**x.close** -> close the socket
+client.type          ; (tcp socket source sink stream)
+client.local-addr    ; <local IP address of the socket>
+client.local-port    ; <local port number of the socket>
+client.remote-addr   ; "127.0.0.1"
+client.remote-port   ; 64764
+client.close         ; this kills the socket
+```
 
