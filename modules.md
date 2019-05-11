@@ -78,3 +78,14 @@ Strike 3!
 Whomp all over that 5!
 "Whoops! Name not defined."
 ```
+
+## github
+
+A special operator allows one to import code from a GitHub repo.
+This probably shouldn't be in the core library, but it is for now.
+
+```
+(github git-mod turtlekitty/vaquero/tests/modules/proc)
+
+(git-mod.go 1 2) ; '(foreigner 1 2)
+```
