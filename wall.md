@@ -7,13 +7,10 @@ This operator delimits lexical scope.  It creates a new environment sealed off f
 (def y 2)
 (def z 3)
 
-(wall (x 2 y (+ y 1))
-   (+ x y))
+(wall (a x b (+ y 1))
+   (+ a b))             ; 4
 
-   -> 5
+(wall (a 1 b 2)
+   z)                   ; (runtime-error (undefined-symbol z "Name not defined."))
 
-(wall (x 1 y 2)
-   z)
-
-   z -> ERROR z is not defined
 ```
