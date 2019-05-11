@@ -3,17 +3,14 @@
 Syntactic sugar for (lambda () ...).  It creates a function of no arguments from the expressions.
 
 ```scheme
-(def x (box 0))
+(def x (cell 0))
 
 (def incrementer
-    (thunk
-        (x.set! x.inc)
-        (say x)))
+   (thunk
+      x.inc!
+      (say x.get)))
 
-(incrementer)
-1
-(incrementer)
-2
-(incrementer)
-3
+(incrementer)  ; 1
+(incrementer)  ; 2
+(incrementer)  ; 3
 ```

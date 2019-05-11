@@ -1,25 +1,21 @@
 ## when
 
-This operator is a one-armed version of if. It is most useful for side effects.
+This operator is a one-armed version of if.
+It is most useful for side effects.
 
 ```scheme
-(def some-variable (box null))
+(def got-two (cell false))
 
 (proc foo (x)
-   (when x
-      (some-variable.set! true)
-      (say "Yay!")))
+   (when (= x 2)
+      (got-two.set! true))
+   (* x 10))
 
-(foo 0)  ; no output
-   -> null
-
-some-variable.val
-   -> null
-
-(foo 1)  ; Yay!
-   -> null
-
-some-variable.val -> true
+got-two.get  ; false
+(foo 0)      ; 0
+got-two.get  ; false
+(foo 1)      ; 10
+got-two.get  ; false
+(foo 2)      ; 20
+got-two.get  ; true
 ```
-
-
