@@ -5,5 +5,5 @@ This operator delimits a user continuation.  It does not affect the error contin
 ```scheme
 (gate
    (+ 1
-      (capture k (+ 1 (k (k (k 1))))))) -> 5
+      (capture k (+ 1 (k (k (k 1))))))) ; 5
 ```
