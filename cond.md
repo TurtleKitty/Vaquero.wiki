@@ -1,14 +1,14 @@
 ## cond
 
-This is a general conditional operator.  It accepts a list of alternating predicates and consequents, executing the first consequent for which the corresponding predicate returns true.  It accepts the **default:** keyword to provide behavior in which no predicate matches (the standard default is to throw an error when this happens).
+This is a general conditional operator.  It accepts a list of alternating predicates and consequents, executing the first consequent for which the corresponding predicate returns true.  It accepts the **else:** keyword to provide behavior in which no predicate matches (the standard default is to throw an error when this happens).
 
 ```scheme
-(fun foo (x)
+(proc foo (x)
    (cond
       (= x 0) 'foo
       (= x 1) 'bar
       (= x 2) (+ x x x)
-      default: (* x x)))
+      else: (* x x)))
 
 (foo 0) ; 'foo
 (foo 1) ; 'bar
