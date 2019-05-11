@@ -4,21 +4,14 @@ This is a general conditional operator.  It accepts a list of alternating predic
 
 ```scheme
 (fun foo (x)
-    (cond
-        (= x 0) 'foo
-        (= x 1) 'bar
-        (= x 2) (+ x x x)
-        default: (* x x)))
+   (cond
+      (= x 0) 'foo
+      (= x 1) 'bar
+      (= x 2) (+ x x x)
+      default: (* x x)))
 
-(foo 0)
-   -> 'foo
-
-(foo 1)
-   -> 'bar
-
-(foo 2)
-   -> 6
-
-(foo 3)
-   -> 9
+(foo 0) ; 'foo
+(foo 1) ; 'bar
+(foo 2) ; 6
+(foo 3) ; 9
 ```
