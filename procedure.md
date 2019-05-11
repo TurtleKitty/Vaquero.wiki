@@ -6,6 +6,13 @@ The simplest form of procedure is **lambda**.  They are first-class closures.
 (def foo (lambda (x) (* x x)))
 
 (foo 7) ; 49
+
+; creating lambdas is common enough that capital-L is aliased to lambda
+
+(def xs '(2 3 5))
+(def ys '(7 11 13))
+
+(map (L (x y) (+ x y)) xs ys) ; (9 14 18)
 ```
 # proc
 
