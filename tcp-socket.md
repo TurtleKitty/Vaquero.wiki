@@ -2,7 +2,7 @@
 # TCP socket
 
 A **tcp-socket** is a special port that can speak to the network.
-It is bidirectional, so supports the methods of both sink and source streams.
+It is bidirectional, so supports the methods of both sink and source [[streams|stream]].
 
 Sockets come from two places: sys.tcp.connect or the accept method of a tcp-listener created by sys.tcp.listen.
 
