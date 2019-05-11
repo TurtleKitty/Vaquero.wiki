@@ -19,7 +19,7 @@ is equivalent to
 
 ```scheme
 (error 'not-found %(foo bar baz) "Missing item!")
-    -> #(error not-found (foo bar baz) "Missing item!")
+    ; #(error not-found (foo bar baz) "Missing item!")
 ```
 
 Most procedures in the global prelude use this rather than the more primitive [[fail|fail]].
