@@ -1,6 +1,6 @@
 # stream
 
-A **stream** is a window to the world outside: a source of data or a sink.
+A **stream** is a window to the world outside the program: a source of data or a sink.
 It can be a connection to a file, a pipe, a socket, or even a text.
 Some methods work on both stream types; others make sense only for one or the other.
 
@@ -32,10 +32,6 @@ stderr.to-bool ; false
 ```
 
 ## source messages
-
-**x.ready?** ; returns true if there are runes waiting to be read
-
-**x.read** ; reads a Vaquero object
 
 ```scheme
 (def sexprs "(foo (bar baz)) (quux 2 3)")
