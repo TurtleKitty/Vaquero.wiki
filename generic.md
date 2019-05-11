@@ -1,54 +1,35 @@
 ## gen
 
-This operator creates a generic function with a default behavior that is executed if no **spec** predicate returns true.  By default, generic functions are limited to an arity of 5; the programmer who needs higher arities can use the **arity:** option to pass a higher number.
-
+This operator creates a generic function with a default behavior that is executed if no defined **spec** signature matches the types of the supplied arguments.
 
 ## spec
 
-This operator creates a specific behavior for a generic function that is executed if its predicate returns true.  The first expression after the argument list should be a predicate expression; subsequent expressions form the body of the **spec**.
+This operator creates a specific behavior for a generic function that is executed if its argument types match.
+The argument list differs from lambdas and procs in that each argument name is preceded by its type.
 
 ```scheme
-(gen nosuke 'murakami arity: 7) ; default case
+(gen weird
+   (error 'argument-error
+          %(weird @rest)
+          "weird procedure not defined for the given argument types"))  ; default behavior: throw an error
 
-(spec nosuke (x) 
-    x.pos?
-    (* x x)) 
+(spec weird (lambda f int x)
+   (+ (f x) 7))
 
-(spec nosuke (x) 
-    x.neg?
-    (- (* x x)))
+(spec weird (lambda f number x)
+   (+ (f x) math.pi))
 
-(spec nosuke (x y)
-    (> x y)
-    (+ x y)) 
+(spec weird (number x vector v)
+   (map (_ (* x _)) v))
 
-(spec nosuke (x y)
-    (< x y)
-    (- y x)) 
+(def square (L (x) (* x x)))
+(def double (L (x) (+ x x)))
 
-(spec nosuke (x y)
-    (= x y)
-    (* x y)) 
-
-(spec nosuke (x y z)
-    rest.size.zero?
-    (+ x y z)) 
-
-(spec nosuke (x y z p d q r)
-    true
-    ((send (list x y z p d q r) 'map) (_ _.to-text)))
-
-(list
-    (nosuke 0)
-    (nosuke 2)
-    (nosuke -2) 
-    (nosuke 2 3)
-    (nosuke 3 2)
-    (nosuke 4 4)
-    (nosuke 1 2 3)
-    (nosuke 1 2 3 4 5 6 7)) 
-
--> (murakami 4 -4 1 5 16 6 ("1" "2" "3" "4" "5" "6" "7"))
+(weird square 5)              ; 32
+(weird double 5)              ; 17
+(weird square 2.3)            ; 8.43159265358979
+(weird double 2.3)            ; 7.74159265358979
+(weird 2 (vector 1 2 3))      ; #(vector 2 4 6)
+(weird math.e (vector 1 2 3)) ; #(vector 2.71828182845905 5.43656365691809 8.15484548537714)
+(weird 2 3)                   ; (runtime-error (argument-error (weird 2 3) "weird procedure not defined for the given argument types"))
 ```
-
-Note: the order in which **spec** functions are defined is important.  **spec** predicates are tested in descending order of arity; in the case of equivalent arities, those defined later have their predicates tested first.
