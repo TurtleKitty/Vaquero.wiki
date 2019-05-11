@@ -1,6 +1,7 @@
 ## loop
 
-**loop** is a general looping construct.  The loop is given a label that is defined only in the loop's environment;
+**loop** is a general looping construct.
+The loop is given a label that is defined only in the loop's environment;
 calling this label like a procedure causes the loop to execute again.
 
 ```scheme
@@ -12,5 +13,5 @@ calling this label like a procedure causes the loop to execute again.
       (repeat xs.head xs.tail new-acc)
       new-acc))
 
--> (25 9 4)
+; (25 9 4)
 ```
