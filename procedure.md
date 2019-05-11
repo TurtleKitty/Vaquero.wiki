@@ -1,4 +1,4 @@
-## lambda
+# lambda
 
 The simplest form of procedure is **lambda**.  They are first-class closures.
 
