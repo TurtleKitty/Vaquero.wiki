@@ -14,7 +14,9 @@
 [[vector|vector]]   
 [[table|table]]   
 [[set|set]]   
+[[lambda|procedure]]   
 [[proc|procedure]]   
+[[gen|generic]]   
 [[op|operator]]   
 [[env|environment]]   
 [[stream|stream]]   
@@ -24,7 +26,6 @@
 
 
 ## Global Operators
-
 
 [[def|def]]   
 [[quote|quote]]   
@@ -53,7 +54,6 @@
 [[cond|cond]]   
 [[each|each]]   
 [[ensure|ensure]]  
-[[env|env]]   
 [[everywhere|everywhere]]   
 [[for|for]]   
 [[gen|generic]]   
@@ -74,6 +74,7 @@
 [[when|when]]   
 [[while|while]]   
 [[with-gensyms|with-gensyms]]   
+[[L|procedure]]   
 [[\_|\_]]   
 [[:|:]]   
 
