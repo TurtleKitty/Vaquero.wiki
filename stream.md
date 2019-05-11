@@ -11,132 +11,113 @@ Some methods work on both stream types; others make sense only for one or the ot
 
 ## messages
 
-**x.type** -> stream
+```scheme
+stdin.type     ; (source stream)
+stdout.type    ; (sink stream)
+stderr.type    ; (sink stream)
 
-**x.to-bool** -> true
+stdin.to-bool  ; true
 
-**x.input?** -> true if input stream, false otherwise
+stdin.input?   ; true
+stdin.output?  ; false
+stdout.output? ; true
 
-**x.output?** -> true if output stream, false otherwise
-
-**x.open?** -> true if the stream is open, false if it has been closed
-
-**x.close** -> closes the stream
-
+stdin.open?    ; true
+stdin.to-bool  ; true
+stderr.open?   ; true
+stderr.to-bool ; true
+stderr.close   ; null
+stderr.open?   ; false
+stderr.to-bool ; false
+```
 
 ## source messages
 
-**x.ready?** -> returns true if there are runes waiting to be read
+**x.ready?** ; returns true if there are runes waiting to be read
 
-**x.read** -> reads a Vaquero object
-
-```scheme
-(def sexprs "(foo (bar baz)) (quux 2 3)")
-sexprs.to-stream.read
-     -> (foo (bar baz))
-```
-
-**x.read-rune** -> reads a single character
-
-**x.peek-rune** -> looks at the next character on the stream without removing it
-
-```scheme
-(def fb "foonballardy!!!")
-(let (p fb.to-stream)
-    p.peek-rune -> "f"
-    p.read-rune -> "f"
-    p.peek-rune -> "o"
-    p.peek-rune -> "o"
-```
-
-**x.read-line** -> reads runes up to the next newline and returns a text
-
-```scheme
-(def lines "uno\ndos\ntres")
-(let (p lines.to-stream)
-    p.read-line)
-        -> "uno"
-```
-
-**x.to-list** -> reads all lines until EOF and returns a list of texts
-
-```scheme
-(def lines "uno\ndos\ntres")
-(let (p lines.to-stream)
-    p.to-list)
-        -> ("uno" "dos" "tres")
-```
-
-**x.to-text** -> reads all characters until EOF and returns a single text
-
-**x.to-seq** -> reads all Vaquero objects until EOF and returns a list of them
+**x.read** ; reads a Vaquero object
 
 ```scheme
 (def sexprs "(foo (bar baz)) (quux 2 3)")
-sexprs.to-stream.to-seq
-    -> ((foo (bar baz)) (quux 2 3))
-```
+(def str sexprs.to-stream)
 
-**(x.read-n n)** -> reads n runes and returns a text
+str.ready?  ; true
+str.read    ; (foo (bar baz))
 
-```scheme
+(def sexprs "(foo (bar baz)) (quux 2 3)") ; "(foo (bar baz)) (quux 2 3)"
+(def str sexprs.to-stream)                ; #<input port "(string)">
+
+str.ready?  ; true
+str.read    ; (foo (bar baz))
+str.read    ; (quux 2 3)
+str.read    ; EOF
+
 (def fb "foonballardy!!!")
+
 (let (p fb.to-stream)
-    (p.read-token 6)) -> "foonba"
-```
+    p.peek-char   ; "f"
+    p.peek-char   ; "f"
+    p.read-char   ; "f"
+    p.peek-char   ; "o"
+    p.read-char   ; "o"
+    p.read-char   ; "o"
+    p.read-char)  ; "n"
 
-**(x.read-while "runes")** -> reads runes as like as they are found in the given text and returns a text of the read runes
+(let (lines "uno\ndos\ntres")
+   lines.to-stream.read-line) ; "uno"
 
-```scheme
-(def fb "foonballardy!!!")
+; stream.to-list reads all lines until EOF and returns a list of texts
+
+(let (lines "uno\ndos\ntres")
+   lines.to-stream.to-list)   ; ("uno" "dos" "tres")
+
+(let (lines "uno\ndos\ntres")
+   lines.to-stream.to-text)   ; "uno\ndos\ntres"
+
+(let (obj-source sexprs.to-stream)
+   obj-source.read-seq)       ; (seq (foo (bar baz)) (quux 2 3))
+
+; some useful parsing primitives
+
 (let (p fb.to-stream)
-    (p.read-token-while "fon")) -> "foon"
-```
+    (p.read-n 6))             ; "foonba"
 
-**(x.read-until "runes")** -> reads runes until one is found from the given text and returns a text of the read runes
-
-```scheme
-(def fb "foonballardy!!!")
 (let (p fb.to-stream)
-    (p.read-token-until "!")) -> "foonballardy"
-```
+    (p.read-while "bfno"))    ; "foonb"
 
-**(x.skip n)** -> discards n runes from the stream
-
-```scheme
-(def fb "foonballardy!!!")
 (let (p fb.to-stream)
-    (p.skip 4)
-    p.peek-rune) -> "b"
-```
+    (p.read-until "!"))       ; "foonballardy"
 
-**(x.skip-while "runes")** -> discards runes as long as the rune is found in the given text
+(let (p fb.to-stream)
+    (p.skip-n 4)
+    p.peek-char)              ; "b"
 
-```scheme
-(def fb "foonballardy!!!")
 (let (p fb.to-stream)
     (p.skip-while "fo")
-    p.peek-rune) -> "n"
-```
+    p.peek-char)              ; "n"
 
-**(x.skip-until "runes")** -> discards runes until it finds one from the given text
-
-```scheme
-(def fb "foonballardy!!!")
 (let (p fb.to-stream)
     (p.skip-until "b")
-    p.peek-rune) -> "b"
+    p.peek-char)              ; "b"
 ```
 
 ## sink messages
 
-**(x.write object)** -> Calls the **view** method of the object and prints the result in a way that can be read back in by the input stream method **read**.
+```scheme
+(stdout.write "foo") ; serialize object
+   ; "foo"null
 
-**(x.print object)** -> Prints the object.  Differs from **write** primarily for text objects.
+(stdout.print "foo") ; display text
+   ; foonull
 
-**(x.say object)** -> Like print, but adds a newline to the end.
+(stdout.say "foo")   ; like print, but adds a \n to the end
+   ; foo
+   ; null
 
-**x.nl** -> prints a newline
+stdout.nl            ; newline
+   ;
+   ; null
 
-**x.flush** -> flushes any buffered output.
-
+stdout.flush         ; flush any buffered output
+   ; null
+```
