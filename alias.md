@@ -9,7 +9,5 @@ Alias an operator.
    (fn (x)
       (* 10 x)))
 
-(f 10)
-
--> 100
+(f 10) ; 100
 ```
