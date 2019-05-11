@@ -1,7 +1,7 @@
 ## for
 
-This operator is used for looping in imperative programs.
-The syntax is `(for init-list predicate-expr update-expr body-expr body-expr ...)`.
+This operator is used for looping in imperative programs.  
+Syntax: `(for init-list predicate-expr update-expr body-expr body-expr ...)`.
 
 ```scheme
 (for (i (cell 0) total (cell 0)) (<= i.get 20) (i.set! i.get.inc)
