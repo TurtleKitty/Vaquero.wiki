@@ -1,6 +1,7 @@
 ## or?
 
-This operator tests boolean disjunction.  It evaluates all arguments and can be passed to other functions.
+This procedure tests boolean disjunction.
+It differs from [[or|or]] in that it evaluates all its arguments and can be passed to higher-order functions. 
 
 ```scheme
 (or? 1 2)      ; 1
