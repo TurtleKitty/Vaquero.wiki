@@ -1,6 +1,6 @@
 ## error
 
-This procedure calls the current error continuation with an error object consisting of a name, form, and message.
+This procedure calls the current error handler with an error object consisting of a name, form, and message.
 
 ```scheme
 (error <name> <form> <message>)
@@ -23,3 +23,4 @@ is equivalent to
 ```
 
 Most procedures in the global prelude use this rather than the more primitive [[fail|fail]].
+`fail` is useful when an error handler wants to pass an error to a higher handler untouched.

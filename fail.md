@@ -1,6 +1,6 @@
 ## fail
 
-This operator calls the current error continuation with a single value.  It can be any Vaquero object.
+This operator calls the current error handler with a single value.  It can be any Vaquero object.
 
 ```scheme
 (fail 'we-are-screwed)
