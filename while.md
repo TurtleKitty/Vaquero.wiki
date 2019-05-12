@@ -3,6 +3,7 @@
 This operator is used for looping.
 **while** loops until the given predicate expression returns false.
 The last value of the while's body expressions becomes the return value of the **while** loop when the predicate returns false.
+
 Syntax: `(while predicate-expr body-expr body-expr ...)`
 
 ```scheme
