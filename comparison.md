@@ -1,16 +1,16 @@
 Vaquero comparison operators enforce a total order on atomic objects.  
 This is useful when comparing record keys.
 
-null < false < true < number < symbol < string
+`null < false < true < number < symbol < string`
 
 ## >
 
 Greater than.
 
 ```scheme
-(> 2 2) -> false
-(> 2 3) -> false
-(> 3 2) -> true
+(> 2 2) ; false
+(> 2 3) ; false
+(> 3 2) ; true
 ```
 
 ## >=
@@ -18,9 +18,9 @@ Greater than.
 Greater than or equal to.
 
 ```scheme
-(>= 2 2) -> true
-(>= 2 3) -> false
-(>= 3 2) -> true
+(>= 2 2) ; true
+(>= 2 3) ; false
+(>= 3 2) ; true
 ```
 
 ## <
@@ -28,9 +28,9 @@ Greater than or equal to.
 Less than.
 
 ```scheme
-(< 2 2) -> false
-(< 2 3) -> true
-(< 3 2) -> false
+(< 2 2) ; false
+(< 2 3) ; true
+(< 3 2) ; false
 ```
 
 ## <=
@@ -38,7 +38,7 @@ Less than.
 Less than or equal to.
 
 ```scheme
-(<= 2 2) -> true
-(<= 2 3) -> true
-(<= 3 2) -> false
+(<= 2 2) ; true
+(<= 2 3) ; true
+(<= 3 2) ; false
 ```

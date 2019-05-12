@@ -3,7 +3,7 @@
 Addition.
 
 ```scheme
-(+ 1 2 3 4 5) -> 15
+(+ 1 2 3 4 5) ; 15
 ```
 
 ## -
@@ -11,7 +11,7 @@ Addition.
 Subtraction.
 
 ```scheme
-(- 7 5 2) -> 0
+(- 7 5 2) ; 0
 ```
 
 ## *
@@ -19,7 +19,7 @@ Subtraction.
 Multiplication.
 
 ```scheme
-(* 2 3) -> 6
+(* 2 3) ; 6
 ```
 
 ## /
@@ -27,9 +27,8 @@ Multiplication.
 Division.
 
 ```scheme
-(/ 15 3) -> 5
-(/ 15 2) -> 15/2
-(/ 15 2.0) -> 7.5
+(/ 15 3)    ; 5
+(/ 15 2.0)  ; 7.5
 ```
 
 ## div
@@ -37,10 +36,10 @@ Division.
 Integer division.
 
 ```scheme
-(div 15 3) -> 5
-(div 15 2.0) -> 7.0
-(div 15 2) -> 7
-(div -15 2) -> -7
+(div 15 3)     ; 5
+(div 15 2.0)   ; 7.0
+(div 15 2)     ; 7
+(div -15 2)    ; -7
 ```
 
 ## rem
@@ -48,8 +47,8 @@ Integer division.
 Integer remainder.
 
 ```scheme
-(rem 15 2) -> 1
-(rem -15 2) -> -1
+(rem 15 2)  ; 1
+(rem -15 2) ; -1
 ```
 
 ## mod
@@ -57,6 +56,6 @@ Integer remainder.
 Modulo.
 
 ```scheme
-(mod 15 2) -> 1
-(mod -15 2) -> 1
+(mod 15 2)  ; 1
+(mod -15 2) ; 1
 ```
