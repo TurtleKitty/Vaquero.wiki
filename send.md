@@ -1,10 +1,10 @@
 ## send
 
 This core function sends messages to objects.  
-In fact, the dot operator is just syntactic sugar for send.
+The dot operator is syntactic sugar for `send`.
 
 ```scheme
-foo.bar -> (send foo (quote bar))
+foo.bar ; (send foo (quote bar))
 ```
 
 **send** is most useful when calculating what message to send an object dynamically.
