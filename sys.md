@@ -25,11 +25,8 @@ home> ./cli.vaq foo bar baz -x 2 -y 3 --foonballardy 42
 Time functions.
 
 ```scheme
-(sys.time)
-    -> 1439167942
-
-sys.ts
-    -> 1439167942
+(sys.time)  ; 1558137209
+sys.ts      ; 1558137210
 ```
 
 **(sys.srand n)**
@@ -37,29 +34,14 @@ sys.ts
 Seed the pseudorandom number generator with the value **n**.
 
 ```scheme
-(sys.srand 99999)
-    -> null
-
-(ndx 10 6)
-    -> 31
-
-(ndx 10 6)
-    -> 41
-
-(ndx 10 6)
-    -> 34
-
-(sys.srand 99999)
-    -> null
-
-(ndx 10 6)
-    -> 31
-
-(ndx 10 6)
-    -> 41
-
-(ndx 10 6)
-    -> 34
+(sys.srand 99999) ; null
+(ndx 10 6) ; 31
+(ndx 10 6) ; 41
+(ndx 10 6) ; 34
+(sys.srand 99999) ; null
+(ndx 10 6) ; 31
+(ndx 10 6) ; 41
+(ndx 10 6) ; 34
 ```
 
 ## sub-objects
@@ -70,17 +52,16 @@ Seed the pseudorandom number generator with the value **n**.
 **[[sys.fs|sys.fs]]** is the interface to the file system.  
 **[[sys.proc|sys.proc]]** controls processes.  
 **[[sys.net|sys.net]]** allows network access.  
-**[[sys.signal|sys.signal]]** lets one send and receive *nix signals.  
+**[[sys.signal|sys.signal]]** lets one send and receive unix signals.  
 
 ### Note
 
 Aside from stdout, stdin, and stderr, all operating system interfaces are contained within **sys**. If an imported module wants to open files, fork processes, or talk to the network, it has to be passed this capability from the top-level program.  This gives Vaquero some degree of object capability security; untrusted code can be run in a sandboxed environment.
 
 ```scheme
+#!/usr/local/bin/vaquero run
 
 ; foo.vaq
-
-#!/usr/local/bin/vaquero run
 
 (use bar "bar.vaq")
 
@@ -134,6 +115,5 @@ Gone!
 Gone!
 Gone!
 Gone!
-
 ```
 
