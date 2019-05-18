@@ -108,6 +108,7 @@
 [[every?|every?]]   
 [[flatten|flatten]]   
 [[fold|fold]]   
+[[forward-to|forward-to]]   
 [[gensym|gensym]]   
 [[identity|identity]]   
 [[int?|number]]   
