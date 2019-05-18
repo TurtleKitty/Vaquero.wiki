@@ -83,7 +83,6 @@
 
 ## Global Objects and Procedures
 
-
 [[+|arithmetic]]   
 [[-|arithmetic]]   
 [[\*|arithmetic]]   
@@ -157,13 +156,13 @@
 [[syntax-ok?|syntax-ok?]]   
 [[table|table]]   
 [[text?|text]]   
+[[union|union]]   
 [[uuid|uuid]]   
 [[vector|vector]]   
 [[vector?|vector]]   
 [[write|write]]   
 [[xor|xor]]   
 [[zip|zip]]   
-
 
 
 ## Operating System Interface
