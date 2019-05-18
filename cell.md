@@ -8,7 +8,7 @@ A **cell** is a single mutable cell used for imperative programming.
 ```scheme
 (def box (cell 3)) ; #(cell 3)
 
-box.type       ; (cell
+box.type       ; (cell)
 box.get        ; 3
 (box.set! 5)   ; 5
 box            ; #(cell 5)
