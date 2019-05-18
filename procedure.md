@@ -5,7 +5,8 @@ The simplest form of procedure is **lambda**.  They are first-class closures.
 ```scheme
 (def foo (lambda (x) (* x x)))
 
-(foo 7) ; 49
+(lambda? foo)  ; true
+(foo 7)        ; 49
 
 ; creating lambdas is common enough that capital-L is aliased to lambda
 
@@ -28,7 +29,8 @@ The **proc** operator can take a name before its formals.  This is syntactic sug
    (proc (x)
       (* x x)))
 
-(square 3) ; 9
+(proc? square) ; true
+(square 3)     ; 9
 
 ; opt and rest arguments
 
