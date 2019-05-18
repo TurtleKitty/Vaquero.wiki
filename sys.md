@@ -29,19 +29,40 @@ Time functions.
 sys.ts      ; 1558137210
 ```
 
-**(sys.srand n)**
+**(sys.srand <text>)**
 
-Seed the pseudorandom number generator with the value **n**.
+Seed the pseudorandom number generator with the bytes from `<text>`.
 
 ```scheme
-(sys.srand 99999) ; null
-(ndx 10 6) ; 31
-(ndx 10 6) ; 41
-(ndx 10 6) ; 34
-(sys.srand 99999) ; null
-(ndx 10 6) ; 31
-(ndx 10 6) ; 41
-(ndx 10 6) ; 34
+(def seed (uuid)) ; "d9acd603-62fa-4ecf-315b-2f7c6926792e"
+
+(sys.srand seed)  ; null
+
+(ndx 2 6) ; 7
+(ndx 2 6) ; 10
+(ndx 2 6) ; 11
+(ndx 2 6) ; 10
+(ndx 2 6) ; 9
+(ndx 2 6) ; 8
+(ndx 2 6) ; 7
+(ndx 2 6) ; 9
+(ndx 2 6) ; 8
+(ndx 2 6) ; 6
+(ndx 2 6) ; 6
+
+(sys.srand seed)  ; null
+
+(ndx 2 6) ; 7
+(ndx 2 6) ; 10
+(ndx 2 6) ; 11
+(ndx 2 6) ; 10
+(ndx 2 6) ; 9
+(ndx 2 6) ; 8
+(ndx 2 6) ; 7
+(ndx 2 6) ; 9
+(ndx 2 6) ; 8
+(ndx 2 6) ; 6
+(ndx 2 6) ; 6
 ```
 
 ## sub-objects
