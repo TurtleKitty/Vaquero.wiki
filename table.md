@@ -8,101 +8,82 @@ The #(table ...) literal auto-quotes everything.
 
 ```scheme
 (table 'foo 1 (if false 'baz 'bar) (+ 1 2))
-   -> #(table foo 1 bar 3)
+   ; #(table foo 1 bar 3)
 
 (: foo 1 bar (+ 1 2))
-   -> #(table foo 1 bar 3)
+   ; #(table foo 1 bar 3)
 
 #(table foo 1 bar (+ 1 2))
-   -> #(table foo 1 bar (+ 1 2))
+   ; #(table foo 1 bar (+ 1 2))
 ```
 
 ## predicate
 
-**(table? x)** -> returns true if x is a table
+**(table? x)** ; returns true if x is a table
 
 ## messages
 
-**x.type** -> table
-
-**x.size** -> number of pairs in the table
-
-**x.clone** -> copy the table
-
-**x.to-bool** -> false if the table is empty, true otherwise
-
-**(x.get key)** -> returns the value pointed to by key.  This can be shortened to x.key.
-
 ```scheme
-(def rec (: x 1 y 2))
-(rec.get 'x) -> 1
-rec.x -> 1
-```
+(def barren (table))
+(def point (: x 1 y 2))
 
-**(x.put key val)** -> return a new table with key set to val
+point.type  ; (table)
 
-**(x.set! key val)** -> mutate the table in place, setting key to val
+barren.size    ; 0
+barren.to-bool ; false
+barren.empty?  ; true
 
-**(x.rm key)** -> return a table with key and its value removed
+point.size     ; 2
+point.to-bool  ; true
+point.empty?   ; false
 
-**(x.del! key)** -> mutate the table in place, removing key and its value
+(point.get 'x) ; 1
+point.x        ; 1
+point.y        ; 2
+point.z        ; null
 
-**(x.has? key)** -> true if x contains a pair with key, false otherwise
+(def p2 point.clone)
+(= point p2)   ; true
+(is? point p2) ; false
 
-**(x.apply args)** -> allows tables to be used in the head of a code list
+; put is functional
 
-```scheme
-(def rec (: x 1 y 2))
-(rec 'size) -> 2
-```
+(point.put 'z 3)
+   ; #(table x 1 y 2 z 3)
 
-**x.keys** -> return a list of the table's keys
-**x.values** -> return a list of the table's values
-**x.pairs**, **x.to-list** -> return a list of key-value pairs
-**x.to-plist** -> return a list of keywords and values
+(point.has? 'z)   ; false
+point.z           ; null
 
-```scheme
-(def rec (: foo 2 bar 3))
-rec.keys -> (foo bar)
-rec.values -> (2 3)
-rec.pairs -> ((pair: foo 2) (pair: bar 3))
-rec.to-list -> ((pair: foo 2) (pair: bar 3))
-rec.to-plist -> (foo: 2 bar: 3)
-```
+; set! is imperative
 
-**(x.merge y)** -> return a new table composed of the pairs of x and y.  On name conflicts, y overrides x.
+(point.set! 'z 3) ; 3
 
-```scheme
-(def x (: foo 1 bar 2))
-(def y (: bar 3 baz 4))
-(x.merge y) -> #(table bar 3 foo 1 baz 4)
-```
+(point.has? 'z)   ; true
+point.z           ; 3
 
-**(x.fold init proc)** -> apply the procedure proc to successive pairs of the table, returning a single value
+; rm is functional
 
-**(x.map proc)** -> execute proc for each pair of the table and return a new table with the returned pairs
+(point.rm 'z)
+   ; #(table x 1 y 2)
 
-**(x.filter predicate)** -> return a table of pairs for whom the predicate returned true
+(point.has? 'z)   ; true
+point.z     ; 3
 
-```scheme
-(def yor (: a 1 b 2 c 3 d 4 e 5))
+; del! is imperative
 
-(yor.fold
-    0
-    (proc (total kv)
-        (+ total kv.val))) -> 15
+(point.del! 'z)
 
-(yor.reduce
-     (% total 1)
-     (proc (total kv)
-        (pair 'total (* total.val kv.val)))) -> (pair: total 120)
+(point.has? 'z)   ; false
+point.z           ; null
 
-(proc square-pair (p)
-    (pair p.key (* p.val p.val)))
+(point 'x)        ; 1 - tables answer the apply message
 
-(yor.map square-pair) -> #(table a 1 b 4 c 9 d 16 e 25)
+point.keys        ; (x y)
+point.values      ; (1 2)
+point.pairs       ; ((x . 1) (y . 2))
 
-(yor.filter
-    (proc (p)
-        (!= p.val 4))) -> #(table a 1 b 2 c 3 e 5)
+(def tx (: foo 1 bar 2))
+(def ty (: bar 3 baz 4))
+
+(tx.union ty) ; #(table bar 3 foo 1 baz 4)
 ```
