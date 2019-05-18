@@ -107,46 +107,46 @@ I ain't talkin to you no more.
 (say "KILL")
 (sys.signal.send buddy-pid sys.signal.kill)
 
-Forking Buddy...
-Buddy PID: 32498
-Buddy handlers online.
-Hi, buddy!
-Hi, buddy!
-Hi, buddy!
-HUP
-HUP? Ha! I laugh at you.
-Hi, buddy!
-Hi, buddy!
-Hi, buddy!
-INT
-Nyah nyah...
-Hi, buddy!
-Hi, buddy!
-Hi, buddy!
-QUIT
-Still here, buddy!
-Hi, buddy!
-Hi, buddy!
-Hi, buddy!
-ABRT
-hehehe...
-Hi, buddy!
-Hi, buddy!
-Hi, buddy!
-TERM
-Aw, man... TERM? That is cold, buddy. I ain't talkin to you no more.
-QUIT
-TERM
-CONT
-YES! I knew you loved me.
-Aw, man... TERM? That is cold, buddy. I ain't talkin to you no more.
-STOP
-CONT
-YES! I knew you loved me.
-Hi, buddy!
-Hi, buddy!
-Hi, buddy!
-Hi, buddy!
-Hi, buddy!
-KILL
+; Forking Buddy...
+; Buddy PID: 32498
+; Buddy handlers online.
+; Hi, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; HUP
+; HUP? Ha! I laugh at you.
+; Hi, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; INT
+; Nyah nyah...
+; Hi, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; QUIT
+; Still here, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; ABRT
+; hehehe...
+; Hi, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; TERM
+; Aw, man... TERM? That is cold, buddy. I ain't talkin to you no more.
+; QUIT
+; TERM
+; CONT
+; YES! I knew you loved me.
+; Aw, man... TERM? That is cold, buddy. I ain't talkin to you no more.
+; STOP
+; CONT
+; YES! I knew you loved me.
+; Hi, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; Hi, buddy!
+; KILL
 ```
