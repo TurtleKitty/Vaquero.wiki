@@ -2,10 +2,9 @@
 
 This object exists to interact with the local file system.
 
-**read** and **write** open the given pathname as a port.  
-**from** and **to** each accept a path and a procedure of one variable that will be passed the opened port.  
+**read-from** and **write-to** open the given pathname as a port. Passing an applicative to the **with:** option will pass the opened port to said procedure.  
 **mv**, **cp**, **ln**, **rm**, **stat**, **pwd**, **cd**, **chroot**, **ls**, **mkdir**, **rmdir**, are gateways to their Linux equivalents.  
-**tmp-dir** behaves like mktmp -d.  
+**tmp** behaves like mktmp; **tmp-dir** behaves like mktmp -d.  
 **listen** creates a unix socket listener.  **connect** connects to a unix socket.  **socket-pair** returns a pair of connected sockets.  
 **exists?** returns true if a file exists.  
 **dir?** returns true if the path is a directory.  
