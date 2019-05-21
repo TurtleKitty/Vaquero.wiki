@@ -46,7 +46,8 @@ This object exists to interact with the local file system.
 (sys.fs.rm fbb)            ; null
 (sys.fs.rm "/tmp.fbb.txt") ; null
 
-sys.fs.pwd ; "/home/turtlekitty/dev/vaquero"
+sys.fs.pwd  ; "/home/turtlekitty/dev/vaquero"
+sys.fs.home ; "/home/turtlekitty"
 
 (def t sys.fs.tmp-dir) ; "/tmp/tempcbec.4412"
 
